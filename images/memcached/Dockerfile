@@ -1,12 +1,12 @@
 # syntax=docker/dockerfile:1
 FROM ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd AS builder
 
-ARG MEMCACHED_VERSION=1.6.45
+ARG MEMCACHED_VERSION=1.6.47
 
 ENV DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        build-essential ca-certificates curl libevent-dev \
+        build-essential ca-certificates curl libevent-dev pkg-config \
     && curl -fsSL "https://memcached.org/files/memcached-${MEMCACHED_VERSION}.tar.gz" \
         | tar xz -C /tmp \
     && cd "/tmp/memcached-${MEMCACHED_VERSION}" \
@@ -18,7 +18,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 FROM ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
 
-ARG MEMCACHED_VERSION=1.6.45
+ARG MEMCACHED_VERSION=1.6.47
 
 LABEL org.opencontainers.image.title="memcached" \
       org.opencontainers.image.description="memcached packaged with love by KubeLauncher" \
