@@ -6,7 +6,7 @@ ARG MEMCACHED_VERSION=1.6.47
 ENV DEBIAN_FRONTEND=noninteractive
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        build-essential ca-certificates curl libevent-dev \
+        build-essential ca-certificates curl libevent-dev pkg-config \
     && curl -fsSL "https://memcached.org/files/memcached-${MEMCACHED_VERSION}.tar.gz" \
         | tar xz -C /tmp \
     && cd "/tmp/memcached-${MEMCACHED_VERSION}" \
