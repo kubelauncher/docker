@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
-FROM rabbitmq:4.4.1@sha256:101603b0ffd8ab0ccd537394aeb96521c5f35bc1ac794114658c430cbcde3fc1
+FROM rabbitmq:4.4.2@sha256:adbc4978c0a963c7318bae4ba862473c9ed50d0383c647d27ee22de5af5e13e8
 
-ARG RABBITMQ_VERSION=4.4.1
+ARG RABBITMQ_VERSION=4.4.2
 
 LABEL org.opencontainers.image.title="rabbitmq" \
       org.opencontainers.image.description="rabbitmq packaged with love by KubeLauncher" \
